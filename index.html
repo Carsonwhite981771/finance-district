@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Finance District</title>
+<meta name="description" content="A study game for the DECA Finance Cluster exam.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10292f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finance District">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="phone.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bull" viewBox="0 0 80 96">
+    <path d="M18 62q0-14 22-14t22 14v26H18z" fill="#c93d1b"/><path d="M46 49q16 2 16 13v26H48z" fill="#a52f12"/>
+    <path d="M33 48h14l-7 16z" fill="#fff"/><path d="M38 52h4l2 16-4 5-4-5z" fill="#123139"/>
+    <path d="M18 20Q2 20 5 4q6 10 18 9zM62 20q16 0 13-16-6 10-18 9z" fill="#fff3d6"/>
+    <path d="M17 24Q8 22 6 30q7 5 13 2zM63 24q9-2 11 6-7 5-13 2z" fill="#6d3a22"/>
+    <path d="M18 24q0-14 22-14t22 14v12q0 16-22 16T18 36z" fill="#8a4b2c"/><path d="M50 11q12 3 12 13v12q0 12-12 15z" fill="#6d3a22"/>
+    <ellipse cx="40" cy="41" rx="16" ry="10" fill="#e9b48f"/><circle cx="34" cy="40" r="2.2" fill="#6d3a22"/><circle cx="46" cy="40" r="2.2" fill="#6d3a22"/>
+    <path d="M34 46q6 4 12 0" stroke="#6d3a22" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="31" cy="26" r="4.5" fill="#fff"/><circle cx="49" cy="26" r="4.5" fill="#fff"/><circle cx="32" cy="25" r="2.3" fill="#10292f"/><circle cx="50" cy="25" r="2.3" fill="#10292f"/>
+    <path d="M22 88h14v8H22zM44 88h14v8H44z" fill="#123139"/>
+  </symbol>
+  <symbol id="bear" viewBox="0 0 80 96">
+    <path d="M16 62q0-14 24-14t24 14v26H16z" fill="#33505a"/><path d="M48 49q16 2 16 13v26H50z" fill="#263e47"/>
+    <circle cx="20" cy="13" r="9" fill="#4a3a33"/><circle cx="60" cy="13" r="9" fill="#382b26"/><circle cx="20" cy="13" r="4.5" fill="#a07c68"/><circle cx="60" cy="13" r="4.5" fill="#8a6a58"/>
+    <path d="M14 28Q14 8 40 8t26 20q0 24-26 24T14 28z" fill="#5c4940"/><path d="M50 9q16 4 16 19 0 19-16 23z" fill="#4a3a33"/>
+    <ellipse cx="40" cy="38" rx="12" ry="9" fill="#cfae98"/><ellipse cx="40" cy="33" rx="5" ry="3.4" fill="#231a17"/>
+    <path d="M33 44q7-5 14 0" stroke="#231a17" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="29" cy="25" r="4" fill="#fff"/><circle cx="51" cy="25" r="4" fill="#fff"/><circle cx="29.500" cy="26" r="2.200" fill="#231a17"/><circle cx="50.500" cy="26" r="2.200" fill="#231a17"/>
+    <path d="M22 18l12 4M58 18l-12 4" stroke="#231a17" stroke-width="3" stroke-linecap="round"/>
+    <path d="M20 88h15v8H20zM45 88h15v8H45z" fill="#231a17"/>
+  </symbol>
+</svg>
+<header id="top">
+  <a class="brand" href="#city">Finance District</a>
+  <nav aria-label="Main">
+    <a href="#city">City</a><a href="#terms">Terms</a><a href="#plan">Plan</a>
+  </nav>
+</header>
+<p id="install" hidden><b>Put this on your phone:</b> tap Share, then Add to Home Screen. Open it once from the new icon while you’re online, and it will work offline after that.</p>
+<main id="app" tabindex="-1"><p class="wrap">Loading your city…</p></main>
+<footer><div class="wrap">
+  <p id="saved">Progress is saved on this phone.</p>
+  <p>Topics and exam weights follow DECA's <a href="https://www.deca.org/career-clusters/finance">Finance cluster</a> performance indicators and exam blueprint for 2026–2027. Definitions and questions here are original study material, not official DECA questions.</p>
+</div></footer>
+<script src="terms-1.js"></script>
+<script src="terms-2.js"></script>
+<script src="terms-3.js"></script>
+<script src="calc.js"></script>
+<script src="formulas.js"></script>
+<script src="app.js"></script>
+<script>
+{
+  const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  document.getElementById('install').hidden = !!installed;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.storage?.persist?.().catch(() => {});
+}
+</script>
+</body>
+</html>
