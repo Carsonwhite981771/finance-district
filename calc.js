@@ -52,6 +52,7 @@ window.calcQ = c => {
   for (let k = 1; set.size < 4; k++) set.add(m.f(m.a * (1 + k * .25)));
   const val = s => parseFloat(s.replace(/[$,]/g, '').replace('−', '-'));
   const opts = [...set].sort((a, b) => val(a) - val(b) || (a < b ? -1 : 1));
-  return { calc: c.key, area: c.area, code: c.code, name: c.name, ask: m.q, opts, ans: opts.indexOf(right), how: m.how };
+  const from = m.w.map(w => typeof w === 'string' || w > 0 ? m.f(w) : ''); // which mistake each wrong choice comes from, or -1
+  return { slip: opts.map(o => o === right ? -1 : from.indexOf(o)), calc: c.key, area: c.area, code: c.code, name: c.name, ask: m.q, opts, ans: opts.indexOf(right), how: m.how };
 };
 }
